@@ -15,7 +15,7 @@ The client is suitable for use as a service or daemon, as a scheduled task, in a
 - A Keycloak OpenID Connect client configured with a service account and appropriate scopes.
 - [STIG Manager API](https://github.com/nuwcdivnpt/stig-manager) with a Collection grant of "Manage" for the client
 
-See [REQUIREMENTS](https://github.com/NUWCDIVNPT/stigman-watcher/blob/main/doc/requirements.md) for detailed guidance.
+See [REQUIREMENTS](https://github.com/csmig/stigman-watcher/wiki/Requirements) for detailed guidance.
 
 ## Installation
 
