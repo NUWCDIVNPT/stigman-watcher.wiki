@@ -7,7 +7,7 @@
 
 A [STIG Manager](https://github.com/nuwcdivnpt/stig-manager) CLI client that watches a path for test result files formatted as CKL or XCCDF and posts the results to a Collection.
 
-The client is suitable for use as a service or daemon, in automated testing pipelines, or from the command line. Test result files discovered on the path or sub-paths are parsed and the parsed content is pushed to a timed cargo queue. If configured to do so, the queue worker creates new Assets as needed and updates STIG assignments. Reviews from the result files are then posted to the corresponding Asset.
+The client is suitable for use as a service or daemon, as a scheduled task, in automated testing pipelines, or from the command line. Test result files discovered on the path and sub-paths are parsed and the parsed content is pushed to a timed cargo queue. If configured to do so, the queue worker creates new Assets as needed and updates STIG assignments. Reviews from the result files are then posted to the corresponding Asset.
 
 ## Requirements
 - Node.js 14+ and npm
@@ -15,7 +15,7 @@ The client is suitable for use as a service or daemon, in automated testing pipe
 - A Keycloak OpenID Connect client configured with a service account and appropriate scopes.
 - [STIG Manager API](https://github.com/nuwcdivnpt/stig-manager) with a Collection grant of "Manage" for the client
 
-See [REQUIREMENTS](https://github.com/NUWCDIVNPT/stigman-watcher/blob/main/doc/requirements.md) for documentation.
+See [REQUIREMENTS](https://github.com/NUWCDIVNPT/stigman-watcher/blob/main/doc/requirements.md) for detailed guidance.
 
 ## Installation
 
@@ -33,7 +33,7 @@ stigman-watcher [options]
 
 Options can be set from the command line, from environment variables prefixed by `WATCHER_`, or from the contents of an `.env` file in the current directory.
 
-See [OPTIONS](https://github.com/NUWCDIVNPT/stigman-watcher/blob/main/doc/options.md) for documentation.
+See [OPTIONS](https://github.com/NUWCDIVNPT/stigman-watcher/blob/main/doc/options.md) for a list of options and what they accomplish.
 
 ### Example
 ```
@@ -45,7 +45,7 @@ $ stigman-watcher \
   --authority https://keycloak-host/auth/realms/stigman \
   --api https://stigman-api/api
 ```
-Unless `--one-shot` is provided, the utility remains active and processes test result files found under the given path. To stop execution, send the process the `SIGINT` signal. If running interactivey, you can type `Ctrl-C` to exit.
+Unless `--one-shot` is provided, the utility remains active and watches for test result files under the given path. To stop execution, send the process the `SIGINT` signal. If running interactivey, you can type `Ctrl-C` to exit.
 
 ## Logging
 
