@@ -15,7 +15,7 @@ The client is suitable for use as a service or daemon, as a scheduled task, in a
 - A Keycloak OpenID Connect client configured with a service account and appropriate scopes.
 - [STIG Manager API](https://github.com/nuwcdivnpt/stig-manager) with a Collection grant of "Manage" for the client
 
-See [REQUIREMENTS](https://github.com/csmig/stigman-watcher/wiki/Requirements) for detailed guidance.
+See [[REQUIREMENTS|Requirements]] for detailed guidance.
 
 ## Installation
 
@@ -33,7 +33,9 @@ stigman-watcher [options]
 
 Options can be set from the command line, from environment variables prefixed by `WATCHER_`, or from the contents of an `.env` file in the current directory.
 
-See [OPTIONS](https://github.com/csmig/stigman-watcher/wiki/Options) for a list of options and what they accomplish.
+The `--mode` option configures the strategy used by STIG Manager Watcher to discover files. See [[MODES]|Modes]] for a discussion of the supported modes.
+
+See [[OPTIONS|Options]] for a list of all options and what they accomplish. 
 
 ### Example
 ```
@@ -58,4 +60,4 @@ The utility streams structured JSON logs to the console and/or to a specified lo
 --silent
 ```
 
-See [LOGGING](https://github.com/csmig/stigman-watcher/wiki/Logging) for documentation.
+See [[LOGGING|Logging]] for documentation.
