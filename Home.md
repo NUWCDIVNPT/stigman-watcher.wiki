@@ -33,7 +33,7 @@ stigman-watcher [options]
 
 Options can be set from the command line, from environment variables prefixed by `WATCHER_`, or from the contents of an `.env` file in the current directory.
 
-See [OPTIONS](https://github.com/NUWCDIVNPT/stigman-watcher/blob/main/doc/options.md) for a list of options and what they accomplish.
+See [OPTIONS](https://github.com/csmig/stigman-watcher/wiki/Options) for a list of options and what they accomplish.
 
 ### Example
 ```
@@ -58,4 +58,4 @@ The utility streams structured JSON logs to the console and/or to a specified lo
 --silent
 ```
 
-See [LOGGING](https://github.com/NUWCDIVNPT/stigman-watcher/blob/main/doc/logging.md) for documentation.
+See [LOGGING](https://github.com/csmig/stigman-watcher/wiki/Logging) for documentation.
