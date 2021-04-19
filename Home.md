@@ -33,7 +33,7 @@ stigman-watcher [options]
 
 Options can be set from the command line, from environment variables prefixed by `WATCHER_`, or from the contents of an `.env` file in the current directory.
 
-The `--mode` option configures the strategy used by STIG Manager Watcher to discover files. See [[MODES]|Modes]] for a discussion of the supported modes.
+The `--mode` option configures the strategy used by STIG Manager Watcher to discover files. See [[MODES|Modes]] for a discussion of the supported modes.
 
 See [[OPTIONS|Options]] for a list of all options and what they accomplish. 
 
