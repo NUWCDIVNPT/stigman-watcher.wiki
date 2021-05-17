@@ -164,6 +164,11 @@ Do not ignore dotfiles in the path (`WATCHER_IGNORE_DOT=0`).
 Disable logging to a logfile.
 
 ---
+**--no-strict-revision-check**
+
+For CKL, allow checklist of uninstalled STIG revision (`WATCHER_STRICT_REVISION_CHECK=0`). This is the default behavior.
+
+---
 **--one-shot**
 
 Process existing files in the path and exit. Sets `--add-existing`.
@@ -198,6 +203,12 @@ Default: 300000
 
 If `--mode events`, milliseconds to wait for file size to stabilize. May be helpful when watching network shares. (`WATCHER_STABILITY_THRESHOLD`). Igonred with `--mode scan`
 Default: 0
+
+---
+**--strict-revision-check**
+
+For CKL, ignore checklist of uninstalled STIG revision (`WATCHER_STRICT_REVISION_CHECK=1`). Negate with `--no-strict-revision-check`.
+Default: false
 
 ---
 **--version**
