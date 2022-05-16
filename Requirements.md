@@ -7,6 +7,7 @@ STIGMan Watcher requires these components to function effectively:
 - The STIGMan Watcher Client must be registered as a User in that STIGMan instance with the proper Collection Grants. 
 > **_NOTE:_** An instance of STIGMan Watcher is configured to import into to ONE Collection. If you are managing more than one Collection in STIGMan, it is likely you will need at least one instance of STIGMan Watcher for each Collection. 
 >- While a given instance of STIGMan Watcher only writes to one Collection, they can share the same User in the STIGMan API. The Client ID used for Watcher and configured in Keycloak will be displayed as the "User" in the STIGMan Reference UI. Each Collection must be configured with a Grant of Manage or above for the Watcher User. 
+
 **In the example below, the Client ID "stigman-watcher-test" has Manage access to the "Collection X" and "Collection Y" collections:**
 
 [[/images/stigman-watcher-user.png|The STIGMan Watcher User (Client ID) as it appears in the STIGMAN Reference UI]]
