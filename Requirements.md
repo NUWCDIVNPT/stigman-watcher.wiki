@@ -6,7 +6,8 @@ STIGMan Watcher requires these components to function effectively:
 - STIGMan Watcher requires an instance of the STIG Manager API to import the result files it detects.
 - The STIGMan Watcher Client must be registered as a User in that STIGMan instance with the proper Collection Grants. 
 - You must specify the Collection ID that Watcher will import into. You can find the Collection Id in the individual "Manage Collection" Workspaces, or the "Collections" Workspace accessible from the Application Management Navigation Tree Menu.
-[[/images/collection-manage-id-settings.png|Manage Collection - ID]]
+
+[[/images/collection-manage-id.png|Manage Collection - ID]]
 [[/images/app-manager-collections-id.png|The STIGMan Watcher User (Client ID) as it appears in the STIGMAN Reference UI]]
 
 - The Collection *should* have your desired Import Settings configured. If not configured, Watcher will use these defaults:
