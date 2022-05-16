@@ -42,14 +42,14 @@ The `--mode` option configures the strategy used by STIG Manager Watcher to disc
 
 ### Key Configuration Options
 STIGMan Watcher has many configuration options, but most deployments will find it useful to specify at least the following:
-- mode
-- client-id 
-- collection-id 
-- path
-- authority
-- api
-- history-file - a text file containing a record of the 
-- log-file
+- mode - Should Watcher periodically scan the directory, or monitor it for events? See [[MODES|Modes]] for more info
+- client-id - How Watcher will identify itself to Keycloak and the STIGMan API
+- collection-id - The ID of the Collection to import into.
+- path - The path to the directory Watcher will monitor for new results files.
+- authority - Keycloak 
+- api - The location of the STIGManager API that Watcher will import results into.
+- history-file - A text file containing a record of the files Watcher has already imported. If not specified, Watcher may re-import files. 
+- log-file - Where to store Watcher's comprehensive log file. 
 
 
 See [[OPTIONS|Options]] for a list of all options and what they accomplish. 
