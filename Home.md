@@ -14,16 +14,21 @@ The client is suitable for use as a service or daemon, as a scheduled task, in a
 - Keycloak 11+ configured to issue tokens for the STIG Manager API.
 - A Keycloak OpenID Connect client configured with a service account and appropriate scopes.
 - [STIG Manager API](https://github.com/nuwcdivnpt/stig-manager) with a Collection grant of "Manage" for the client
+- (Recommended) Appropriate Collection Import Settings configured in each Collection Watcher imports to. 
 
-See [[REQUIREMENTS|Requirements]] for guidance on how to configure Keycloak and STIG Manager.
+See [[REQUIREMENTS|Requirements]] for additional guidance on how to configure Keycloak and STIG Manager.
 
-## Installation
+## Installation and Deployment Options
+Watcher is available as Windows or Linux binaries, as an npm module, or can be run from source as a NodeJS app.
+For best results, you may find it useful to configure a Service Manager to run STIGMan Watcher, so that it can continually monitor the directory you specify, collect its logs, etc. 
 
+To install the npm module:
 ```
 $ npm install --global stigman-watcher
 ```
 
-## Usage
+### Usage
+If running from the command line, simply run the npm module or executable with the appropriate options. 
 
 ```
 stigman-watcher [options]
@@ -34,6 +39,18 @@ stigman-watcher [options]
 Options can be set from the command line, from environment variables prefixed by `WATCHER_`, or from the contents of an `.env` file in the current directory.
 
 The `--mode` option configures the strategy used by STIG Manager Watcher to discover files. See [[MODES|Modes]] for a discussion of the supported modes.
+
+### Key Configuration Options
+STIGMan Watcher has many configuration options, but most deployments will find it useful to specify at least the following:
+- mode
+- client-id 
+- collection-id 
+- path
+- authority
+- api
+- history-file - a text file containing a record of the 
+- log-file
+
 
 See [[OPTIONS|Options]] for a list of all options and what they accomplish. 
 

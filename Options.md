@@ -1,5 +1,5 @@
 Options can be set from the command line, from environment variables prefixed by `WATCHER_`, or from the contents of an `.env` file in the current directory.
-We show the command line options below, with inline references to the corresponding environment variable.
+We show the command line options below, with inline references in parentheses to the corresponding environment variable.
 
 
 **--add-existing**
