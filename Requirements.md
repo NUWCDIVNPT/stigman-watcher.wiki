@@ -1,4 +1,4 @@
-STIGMan Watcher requires these components to function effectively:
+STIGMan Watcher requires these components and configurations to function most effectively:
 ## A Directory to "Watch"
 - STIGMan Watcher is designed to monitor a directory containing .ckl or XCCDF STIG Evaluation files. This folder can be a local directory or on a file share, but ensure it will have consistent access to it, and that you only populate it with results that you want imported!
 
