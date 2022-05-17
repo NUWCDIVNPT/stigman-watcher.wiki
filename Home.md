@@ -23,7 +23,7 @@ STIGMan Watcher fetches the Collection settings and it's own User information fr
 - [STIG Manager API](https://github.com/nuwcdivnpt/stig-manager) with a Collection grant of "Manage" for the client
 - (Recommended) Appropriate Collection Import Options configured for each Collection that Watcher posts Reviews to. 
 
-See [[REQUIREMENTS|Requirements]] for additional guidance on how to configure Keycloak and STIG Manager.
+See [[Requirements and Configuration|Requirements-and-Configuration]] for additional guidance on how to configure Keycloak and STIG Manager.
 
 ## Installation and Deployment Options
 Watcher is available as Windows or Linux binaries, as an npm module, or can be run from source as a NodeJS app.

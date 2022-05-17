@@ -5,15 +5,12 @@ STIGMan Watcher requires these components and configurations to function most ef
 ## STIG Manager API
 - STIGMan Watcher requires an instance of the STIG Manager API to import the result files it detects.
 - The STIGMan Watcher Client must be registered as a User in that STIGMan instance with the proper Collection Grants. 
-- You must specify the Collection ID that Watcher will import into. You can find the Collection Id in the individual "Manage Collection" Workspaces, or the "Collections" Workspace accessible from the Application Management Navigation Tree Menu.
+- You must specify the Collection ID that Watcher will post to. You can find the Collection Id in the individual "Manage Collection" Workspaces, or the "Collections" Workspace accessible from the Application Management Navigation Tree Menu.
 
 [[/images/collection-manage-id.png|Manage Collection - ID]]
 [[/images/app-manager-collections-id.png|The STIGMan Watcher User (Client ID) as it appears in the STIGMAN Reference UI]]
 
-- The Collection *should* have your desired Import Settings configured. If not configured, Watcher will use these defaults:
-  - the defaults
-  - x
-  - x
+- The Collection *should* have your desired Import Settings configured. If not configured, Watcher will use the defaults discussed in the [STIG Manager Documentation.](https://stig-manager.readthedocs.io/en/latest/user-guide/user-guide.html#collection-settings-tab) 
 
 > **_NOTE:_** An instance of STIGMan Watcher is configured to import into to ONE Collection. If you are managing more than one Collection in STIGMan, it is likely you will need at least one instance of STIGMan Watcher for each Collection. 
 >- While a given instance of STIGMan Watcher only writes to one Collection, they can share the same User in the STIGMan API. The Client ID used for Watcher and configured in Keycloak will be displayed as the "User" in the STIGMan Reference UI. Each Collection must be configured with a Grant of Manage or above for the Watcher User. 
