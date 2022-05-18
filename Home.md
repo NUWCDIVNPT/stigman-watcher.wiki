@@ -17,29 +17,36 @@ STIGMan Watcher fetches the Collection settings and it's own User information fr
 - STIGMan Watcher complies with the Import Options specified in the Collection. If Import Options are not specified, it will use the same default behaviors that the UI uses. For more information on this behavior, check the [STIG Manager Documentation.](https://stig-manager.readthedocs.io/en/latest/user-guide/user-guide.html#collection-settings-tab) 
 
 ## Requirements
-- Node.js 14+ and npm
-- Keycloak 11+ configured to issue tokens for the STIG Manager API.
-- A Keycloak OpenID Connect client configured with a service account and appropriate scopes.
+- Node.js 14+ and npm, if Watcher is run from source or as a global npm module
+- An OIDC Provider supporting the Client Credentials Flow which issues tokens scoped for the STIG Manager API.
 - [STIG Manager API](https://github.com/nuwcdivnpt/stig-manager) with a Collection grant of "Manage" for the client
-- (Recommended) Appropriate Collection Import Options configured for each Collection that Watcher posts Reviews to. 
 
-See [[Requirements and Configuration|Requirements-and-Configuration]] for additional guidance on how to configure Keycloak and STIG Manager.
+See [[Requirements and Configuration|Requirements-and-Configuration]] for additional guidance on how to configure STIG Manager and Keycloak (as your OIDC Provider).
 
-## Installation and Deployment Options
-Watcher is available as Windows or Linux binaries, as an npm module, or can be run from source as a NodeJS app.
-For best results, you may find it useful to configure a Service Manager to run STIGMan Watcher, so that it can continually monitor the directory you specify, collect its logs, etc. 
+## Installation and Usage
 
-To install the npm module:
+You can install Watcher using one of these methods:
+
+### Copy a Release binary to a destination of your choice and execute
+```
+$ ./stigman-watcher-linuxstatic [options]
+```
+or
+```
+C:/> stigman-watcher-win.exe [options]
+``` 
+### Install globally via NPM and run the module 
 ```
 $ npm install --global stigman-watcher
+$ stigman-watcher [options]
 ```
 
-### Usage
-If running from the command line, simply run the npm module or executable with the appropriate options. 
+### Clone this repo and run the source code
+```
+$ git clone https://github.com/NUWCDIVNPT/stigman-watcher.git
+$ node index.js [options]
+```
 
-```
-stigman-watcher [options]
-```
 
 ## Options
 
