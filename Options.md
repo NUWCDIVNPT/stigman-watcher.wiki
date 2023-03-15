@@ -74,15 +74,15 @@ If `--mode scan`, the path to a scan history file (`WATCHER_HISTORY_FILE`). Will
 Default: false
 
 ---
-**--ignore-dir [names...]**
-
-Sub-directory name to ignore. Can be invoked multiple times.(`WATCHER_IGNORE_DIRS=<csv>`)
-
----
 **--ignore-dot**
 
 Ignore dotfiles in the path (`WATCHER_IGNORE_DOT=1`). Negate with `--no-ignore-dot`.
 Default: true
+
+---
+**--ignore-glob [glob...]**
+
+File or directory glob(s) to ignore. Can be invoked multiple times. (`WATCHER_IGNORE_GLOBS=<csv>`)
 
 ---
 **--log-color**
