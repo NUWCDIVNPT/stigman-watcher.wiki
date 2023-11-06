@@ -38,6 +38,38 @@ STIGMan Watcher requires these components and configurations to function most ef
 
 [For help configuring Keycloak to use Signed JWTs, please see this popular video on YouTube.](https://youtu.be/blv_nuONnTw)
 
+# Signed JWT Authentication Setup Guide
 
+This guide covers the necessary steps to set up with RSA encryption.
 
+## Generating Keys and Certificates
+
+### 1. Generate a Private Key
+openssl genpkey -algorithm RSA -out private_key.pem -pkeyopt rsa_keygen_bits:2048
+
+### 2. Generate Public Key
+openssl rsa -pubout -in private_key.pem -out public_key.pem
+
+### 3. Create a certificate
+openssl req -new -x509 -key private_key.pem -out cert.pem -days 365
+
+### 4. create pkcs12 archive
+openssl pkcs12 -export -out keystore.p12 -inkey private_key.pem -in cert.pem -name mykey
+
+### 5. Create a new client (keycloak).
+ - Enter your relm
+ - Go to Clients -> Create client
+ - Create a client ID, turn on Client authentication and enable Service accounts roles authentication flow.
+
+### 6. Set credential type to rs256 signed JWT (keycloak). 
+ - Go to 'Client Scopes' and set desired scopes.
+ - Go to 'Credentials' and selected Signed Jwt with RS256.
+
+### 7. Import keys (keycloak).
+
+ - Go to Client -> Keys -> Import.
+ - Archive Format: PKCS#12
+ - Key Alias: mykey
+ - Store Password: <password>
+ - Import File: keystore.p12
 
