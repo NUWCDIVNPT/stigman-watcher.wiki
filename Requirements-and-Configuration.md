@@ -53,7 +53,7 @@ openssl rsa -pubout -in private_key.pem -out public_key.pem
 ### 3. Create a certificate
 openssl req -new -x509 -key private_key.pem -out cert.pem -days 365
 
-### 4. create pkcs12 archive
+### 4. Create pkcs12 archive
 openssl pkcs12 -export -out keystore.p12 -inkey private_key.pem -in cert.pem -name mykey
 
 ### 5. Create a new client (keycloak).
