@@ -70,8 +70,8 @@ display help for command
 ---
 **--history-file *path***
 
-If `--mode scan`, the path to a scan history file (`WATCHER_HISTORY_FILE`). Will be created if needed, ignored if `--mode events`, disabled with `--no-history-file`. A line is written for each file discovered by the scanner and the scanner ignores any existing entries.
-Default: false
+When using `--mode scan`, this specifies the path to a scan history file (`WATCHER_HISTORY_FILE`). The file will be created if it doesn't exist. This option is not applicable and is disregarded if `--mode events` is used. To disable the history file feature, use `--no-history-file`. Each file found by the scanner is recorded in this file, and the scanner will skip over files already listed in it.
+Default setting: false
 
 ---
 **--ignore-dot**
@@ -151,7 +151,7 @@ Don't use polling with `--mode events`, reduces CPU usage (`WATCHER_EVENT_POLLIN
 ---
 **--no-history-file**
 
-If `--mode scan`, disable the scan history file.
+When using `--mode scan`, this option disables the creation and use of the scan history file. Without this option, a history file tracks the files scanned previously.
 
 ---
 **--no-ignore-dot**
