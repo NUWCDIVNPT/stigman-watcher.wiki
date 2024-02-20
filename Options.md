@@ -74,6 +74,11 @@ When using `--mode scan`, this specifies the path to a scan history file (`WATCH
 Default setting: false
 
 ---
+**--history-write-interval *ms***
+
+When using `--mode scan` and using a history file `--history-file <path>`, this specifies the interval (`WATCHER_HISTORY_WRITE_INTERVAL`) in milliseconds for when to periodically sync the current history to disk. This option is not applicable and is disregarded if `--mode events` is used. To disable the history file feature, use `--no-history-file`. Default setting: 15000 (15 seconds).
+
+---
 **--ignore-dot**
 
 Ignore dotfiles in the path (`WATCHER_IGNORE_DOT=1`). Negate with `--no-ignore-dot`.
