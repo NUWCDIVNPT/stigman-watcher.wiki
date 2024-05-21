@@ -63,6 +63,12 @@ Use polling with `--mode events`, necessary for watching network files (`WATCHER
 Default: true
 
 ---
+**--extra-scopes *string***
+
+Space separated OAuth2 scopes to request in addition to the default scopes. Will not be automatically prefixed with WATCHER_SCOPE_PREFIX value.
+
+
+---
 **-h, --help**
 
 display help for command
@@ -202,6 +208,11 @@ Default: false
 
 If `--mode scan`, the interval between scans. Ignored if `--mode events`.
 Default: 300000
+
+---
+**--scope-prefix *string***
+
+String used as a prefix for default stig-manager scopes (except `openid`) when authenticating to the OIDC Provider.
 
 ---
 **--stability-threshold *ms***
