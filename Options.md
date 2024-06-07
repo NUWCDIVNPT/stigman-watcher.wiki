@@ -65,7 +65,7 @@ Default: true
 ---
 **--extra-scopes *string***
 
-Space separated OAuth2 scopes to request in addition to the default scopes. Will not be automatically prefixed with WATCHER_SCOPE_PREFIX value.
+Space separated OAuth2 scopes to request in addition to the default scopes. Will not be automatically prefixed with WATCHER_SCOPE_PREFIX value. (`WATCHER_EXTRA_SCOPES`)
 
 
 ---
@@ -198,6 +198,12 @@ Prompt for missing client secret or private key passphrase.
 Default: false
 
 ---
+**--request-timeout**
+
+Specify the timeout duration in milliseconds for API requests. If a request takes longer than this time, an error will be thrown.
+Default: 20000ms
+
+---
 **-s, --silent**
 
 Disable logging to the console.
@@ -206,13 +212,14 @@ Default: false
 ---
 **--scan-interval *ms***
 
-If `--mode scan`, the interval between scans. Ignored if `--mode events`.
+If `--mode scan`, the interval between scans. Ignored if `--mode events` (`WATCHER_SCAN_INTERVAL`).
 Default: 300000
 
 ---
 **--scope-prefix *string***
 
-String used as a prefix for default stig-manager scopes (except `openid`) when authenticating to the OIDC Provider.
+String used as a prefix for default stig-manager scopes (except `openid`) when authenticating to the OIDC Provider (`WATCHER_SCOPE_PREFIX`).
+Default: ' '
 
 ---
 **--stability-threshold *ms***
