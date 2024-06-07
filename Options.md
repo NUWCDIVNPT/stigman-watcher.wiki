@@ -200,7 +200,7 @@ Default: false
 ---
 **--request-timeout**
 
-Specify the timeout duration in milliseconds for API requests. If a request takes longer than this time, an error will be thrown.
+Specify the timeout duration in milliseconds for API requests. If a request takes longer than this time, an error will be thrown (`WATCHER_REQUEST_TIMEOUT`)
 Default: 20000ms
 
 ---
