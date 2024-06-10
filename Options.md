@@ -198,9 +198,9 @@ Prompt for missing client secret or private key passphrase.
 Default: false
 
 ---
-**--request-timeout**
+**--response-timeout**
 
-Specify the timeout duration in milliseconds for API requests. If a request takes longer than this time, an error will be thrown (`WATCHER_REQUEST_TIMEOUT`)
+Specify the timeout duration in milliseconds for ab API response to begin. If a response takes longer than this time, an error will be thrown (`WATCHER_RESPONSE_TIMEOUT`)
 Default: 20000ms
 
 ---
