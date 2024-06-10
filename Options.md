@@ -200,8 +200,10 @@ Default: false
 ---
 **--response-timeout**
 
-Specify the timeout duration in milliseconds for an API response to begin. If a response takes longer than this time, an error will be thrown (`WATCHER_RESPONSE_TIMEOUT`)
+Specify the timeout duration in milliseconds for an API response to begin. If a response takes longer than this time, an error will be thrown (`WATCHER_RESPONSE_TIMEOUT`).
+**Note**: Watcher has the default behavior of attempting an API request up to 4 times.
 Default: 20000ms
+
 
 ---
 **-s, --silent**
