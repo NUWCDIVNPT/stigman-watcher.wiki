@@ -200,7 +200,7 @@ Default: false
 ---
 **--response-timeout**
 
-Specify the timeout duration in milliseconds for ab API response to begin. If a response takes longer than this time, an error will be thrown (`WATCHER_RESPONSE_TIMEOUT`)
+Specify the timeout duration in milliseconds for an API response to begin. If a response takes longer than this time, an error will be thrown (`WATCHER_RESPONSE_TIMEOUT`)
 Default: 20000ms
 
 ---
