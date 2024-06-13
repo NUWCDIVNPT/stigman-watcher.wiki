@@ -26,13 +26,13 @@ Default: false
 **--cargo-delay *ms***
 
 Milliseconds to delay processing the queue (`WATCHER_CARGO_DELAY`)
-Default: 2000
+Range: 2000 to 30000 Default: 2000
 
 ---
 **--cargo-size *number***
 
 Maximum queue size that triggers processing (`WATCHER_CARGO_SIZE`)
-Default: 25
+Range: 1 to 100 Default: 25
 
 ---
 **--client-id *string***
@@ -82,7 +82,7 @@ Default setting: false
 ---
 **--history-write-interval *ms***
 
-When using `--mode scan` and using a history file `--history-file <path>`, this specifies the interval (`WATCHER_HISTORY_WRITE_INTERVAL`) in milliseconds for when to periodically sync the current history to disk. This option is not applicable and is disregarded if `--mode events` is used. To disable the history file feature, use `--no-history-file`. Default setting: 15000 (15 seconds).
+When using `--mode scan` and using a history file `--history-file <path>`, this specifies the interval (`WATCHER_HISTORY_WRITE_INTERVAL`) in milliseconds for when to periodically sync the current history to disk. This option is not applicable and is disregarded if `--mode events` is used. To disable the history file feature, use `--no-history-file`. Range: 10000 to 60000 Default: 15000 (15 seconds).
 
 ---
 **--ignore-dot**
@@ -202,7 +202,7 @@ Default: false
 
 Specify the timeout duration in milliseconds for an API response to begin. If a response takes longer than this time, an error will be thrown (`WATCHER_RESPONSE_TIMEOUT`).
 **Note**: Watcher has the default behavior of attempting an API request up to 4 times.
-Default: 20000ms
+Range: 5000 to 60000 Default: 20000ms
 
 
 ---
@@ -215,7 +215,7 @@ Default: false
 **--scan-interval *ms***
 
 If `--mode scan`, the interval between scans. Ignored if `--mode events` (`WATCHER_SCAN_INTERVAL`).
-Default: 300000
+Range: 60000 to 86400000 Default: 300000
 
 ---
 **--scope-prefix *string***
@@ -227,7 +227,7 @@ Default: ' '
 **--stability-threshold *ms***
 
 If `--mode events`, milliseconds to wait for file size to stabilize. May be helpful when watching network shares. (`WATCHER_STABILITY_THRESHOLD`). Igonred with `--mode scan`
-Default: 0
+Range: 0 to 10000 Default: 0
 
 ---
 **--strict-revision-check**
