@@ -20,6 +20,7 @@ STIGMan Watcher fetches the Collection settings and it's own User information fr
 - Node.js 14+ and npm, if Watcher is run from source or as a global npm module
 - An OIDC Provider supporting the Client Credentials Flow which issues tokens scoped for the STIG Manager API.
 - [STIG Manager API](https://github.com/nuwcdivnpt/stig-manager) with a Collection grant of "Manage" for the client
+- If connecting to a STIGMan system behind a proxy with https, you will likely need to set the Node envvar NODE_EXTRA_CA_CERTS to point Node at the proper CA certificates. Note this is a Node setting, not a Watcher configuration option, so it should be set before running Watcher.
 
 See [[Requirements and Configuration|Requirements-and-Configuration]] for additional guidance on how to configure STIG Manager and Keycloak (as your OIDC Provider).
 
