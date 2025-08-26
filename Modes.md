@@ -21,7 +21,7 @@ This mode depends on the underlying operating system providing a way to be notif
 - Will not process files added between executions
 
 ## Path scanning (`--mode scan`)
-This mode scans the `--path` every`--scan-interval` milliseconds for files with extension `.ckl` or `.xml`. Each discovered file is passed to the parsing component, where it is processed asynchronously and potentially passed into the cargo queue.
+This mode scans the `--path` every`--scan-interval` milliseconds for files with extension `.ckl/b` or `.xml`. Each discovered file is passed to the parsing component, where it is processed asynchronously and potentially passed into the cargo queue.
 
 ### Advantages
 - System utilization low-water mark is very low. Processor load is negligible between scans.
