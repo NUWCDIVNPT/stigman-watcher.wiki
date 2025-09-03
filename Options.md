@@ -55,6 +55,8 @@ Control how Watcher discovers and processes files:
 | **Mode** | `--mode <mode>` | `WATCHER_MODE` | `events` | Detection strategy: `scan` or `events` [[Choosing Modes|Modes]] |
 | **Add Existing** | `--add-existing` | `WATCHER_ADD_EXISTING` | `false` | Process existing files (events mode) |
 | **One Shot** | `--one-shot` | N/A | `false` | Process once and exit |
+| **Ignore Dot** | `--ignore-dot` | `WATCHER_IGNORE_DOT` | `true` | Ignore dotfiles |
+| **Ignore Glob** | `--ignore-glob [<patterns>]` | `WATCHER_IGNORE_GLOBS` | N/A | Comma-separated patterns describing file or directory glob(s) to ignore. Can be invoked multiple times.
 
 ### Scan Mode Specific:
 | Option | CLI Flag | Environment Variable | Default | Description |
@@ -98,7 +100,6 @@ Configure logging output and verbosity:
 
 ## 🔧 Additional Options
 
-Additional configuration for specific scenarios:
 
 | Option | CLI Flag | Environment Variable | Default | Description |
 |--------|----------|---------------------|---------|-------------|
@@ -106,104 +107,3 @@ Additional configuration for specific scenarios:
 | **Ignore Glob** | `--ignore-glob <patterns>` | `WATCHER_IGNORE_GLOBS` | N/A | Glob patterns to ignore |
 | **Prompt** | `--prompt` | N/A | `false` | Interactive credential prompt |
 
-## 📋 Common Configuration Examples
-
-### Minimal Configuration (.env file)
-```bash
-# Required settings only
-WATCHER_CLIENT_ID=my-watcher
-WATCHER_CLIENT_SECRET=secret123
-WATCHER_COLLECTION=1
-WATCHER_API_BASE=https://stigman/api
-WATCHER_AUTHORITY=https://keycloak/auth/realms/stigman
-```
-
-### Production Scanner (.env file)
-```bash
-# Complete production configuration
-WATCHER_MODE=scan
-WATCHER_SCAN_INTERVAL=600000
-WATCHER_CLIENT_ID=prod-scanner
-WATCHER_CLIENT_SECRET=${SECRET_FROM_VAULT}
-WATCHER_COLLECTION=1
-WATCHER_API_BASE=https://stigman.agency.mil/api
-WATCHER_AUTHORITY=https://sso.agency.mil/auth/realms/stigman
-WATCHER_PATH=/mnt/scan-results
-WATCHER_HISTORY_FILE=/var/lib/watcher/history.txt
-WATCHER_LOG_FILE=/var/log/watcher/stigman.log
-WATCHER_LOG_FILE_LEVEL=info
-WATCHER_CREATE_OBJECTS=1
-WATCHER_CARGO_SIZE=50
-WATCHER_CARGO_DELAY=10000
-WATCHER_IGNORE_GLOBS=**/archive/**,**/temp/**
-```
-
-### Development/Testing
-```bash
-# Quick testing configuration
-stigman-watcher \
-  --mode events \
-  --client-id test-watcher \
-  --collection-id 99 \
-  --path ./test-results \
-  --api http://localhost:54000/api \
-  --authority http://localhost:8080/auth/realms/stigman \
-  --one-shot \
-  --debug \
-  --prompt
-```
-
-### CI/CD Pipeline
-```bash
-# Pipeline integration
-WATCHER_MODE=events
-WATCHER_ADD_EXISTING=0
-WATCHER_CLIENT_ID=ci-watcher
-WATCHER_CLIENT_KEY=/secrets/private.key
-WATCHER_COLLECTION=5
-WATCHER_API_BASE=https://stigman-dev/api
-WATCHER_AUTHORITY=https://keycloak-dev/auth/realms/stigman
-WATCHER_PATH=/pipeline/security-scans
-WATCHER_CREATE_OBJECTS=1
-WATCHER_CARGO_DELAY=2000
-WATCHER_LOG_LEVEL=debug
-```
-
-### Network Share Monitoring
-```bash
-# Optimized for network shares
-WATCHER_MODE=scan  # More reliable for network
-WATCHER_SCAN_INTERVAL=900000  # 15 minutes
-WATCHER_PATH=//fileserver/compliance
-WATCHER_HISTORY_FILE=./network-history.txt
-WATCHER_EVENT_POLLING=1  # If using events mode
-WATCHER_STABILITY_THRESHOLD=5000  # Wait for writes
-WATCHER_RESPONSE_TIMEOUT=30000  # Longer timeout
-```
-
-## 🎯 Configuration Best Practices
-
-### Security
-- Store secrets in environment variables or secure vaults, not in command-line
-- Use `--prompt` for interactive password entry when testing
-- Protect `.env` files with proper permissions (`chmod 600`)
-- Use JWT authentication for production deployments
-
-### Performance
-- **High Volume:** Increase `WATCHER_CARGO_SIZE` and `WATCHER_CARGO_DELAY`
-- **Low Latency:** Decrease `WATCHER_SCAN_INTERVAL` or use events mode
-- **Network Shares:** Always use `WATCHER_EVENT_POLLING=1` with events mode
-- **Large Trees:** Use scan mode with appropriate interval
-
-### Reliability
-- Always use `WATCHER_HISTORY_FILE` with scan mode
-- Set `WATCHER_STABILITY_THRESHOLD` for network shares
-- Enable `WATCHER_LOG_FILE` for troubleshooting
-- Use `WATCHER_RESPONSE_TIMEOUT` appropriate for your network
-
-## 📚 See Also
-
-- [[Quick Start|Quick-Start]] - Get started quickly
-- [[Choosing Modes|Modes]] - Decide between scan and events
-- [[Examples|Examples]] - Real-world configurations
-- [[Troubleshooting|Troubleshooting]] - Common issues and solutions
