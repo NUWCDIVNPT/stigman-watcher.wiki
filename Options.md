@@ -1,241 +1,209 @@
-Options can be set from the command line, from environment variables prefixed by `WATCHER_`, or from the contents of an `.env` file in the current directory.
-We show the command line options below, with inline references in parentheses to the corresponding environment variable.
+# Configuration Options Reference
 
+This page documents all configuration options for STIG Manager Watcher, organized by category for easier navigation.
 
-**--add-existing**
+## Configuration Methods
 
-For `--mode events`, existing files in the path will generate an `add` event (`WATCHER_ADD_EXISTING=1`). Ignored if `--mode scan`, negate with `--no-add-existing`.
-Default: false
+Options can be set using any of these methods (in order of precedence):
 
----
-**--api *url***
+1. **Command-line arguments:** `--option value`
+2. **Environment variables:** `WATCHER_OPTION=value`
+3. **.env file:** Place in current directory
 
-*Required.* Base URL of the STIG Manager API service (`WATCHER_API_BASE`).
+### Example: Setting the API URL
+```bash
+# Method 1: Command-line
+stigman-watcher --api https://stigman/api
 
----
-**--authority *url***
+# Method 2: Environment variable
+export WATCHER_API_BASE=https://stigman/api
+stigman-watcher
 
-*Required.* Base URL of the OIDC authentication service that issues OAuth2 tokens for the API (`WATCHER_AUTHORITY`)
-
----
-**-c, --collection-id *id***
-
-*Required.* collectionId to manage (`WATCHER_COLLECTION`).
-
----
-**--cargo-delay *ms***
-
-Milliseconds to delay processing the queue (`WATCHER_CARGO_DELAY`)
-Range: 2000 to 30000 Default: 2000
-
----
-**--cargo-size *number***
-
-Maximum queue size that triggers processing (`WATCHER_CARGO_SIZE`)
-Range: 1 to 100 Default: 25
-
----
-**--client-id *string***
-
-*Required.* OIDC clientId to authenticate (`WATCHER_CLIENT_ID`). You will be prompted for the client secret if `--client-key` is not present and `--prompt` is present, unless `WATCHER_CLIENT_SECRET` is set
-
----
-**--client-key *path***
-
-Path to a PEM encoded private key (`WATCHER_CLIENT_KEY`). If the key is encrypted, you will be prompted for the passphrase if `--prompt` is present, unless `WATCHER_CLIENT_KEY_PASSPHRASE` is set.
-
----
-**--create-objects**
-
-Create Assets or STIG Assignments as needed (`WATCHER_CREATE_OBJECTS=1`). Negate with `--no-create-objects`.
-Default: true
-
----
-**-d, --debug**
-
-Shortcut for `--log-level debug --log-file-level debug`
-Default: false
-
----
-**--event-polling**
-
-Use polling with `--mode events`, necessary for watching network files (`WATCHER_EVENT_POLLING=1`). Ignored if `--mode scan`, negate with `--no-event-polling`.
-Default: true
-
----
-**--extra-scopes *string***
-
-Space separated OAuth2 scopes to request in addition to the default scopes. Will not be automatically prefixed with WATCHER_SCOPE_PREFIX value. (`WATCHER_EXTRA_SCOPES`)
-
-
----
-**-h, --help**
-
-display help for command
-
----
-**--history-file *path***
-
-When using `--mode scan`, this specifies the path to a scan history file (`WATCHER_HISTORY_FILE`). The file will be created if it doesn't exist. This option is not applicable and is disregarded if `--mode events` is used. To disable the history file feature, use `--no-history-file`. Each file found by the scanner is recorded in this file, and the scanner will skip over files already listed in it.
-Default setting: false
-
----
-**--history-write-interval *ms***
-
-When using `--mode scan` and using a history file `--history-file <path>`, this specifies the interval (`WATCHER_HISTORY_WRITE_INTERVAL`) in milliseconds for when to periodically sync the current history to disk. This option is not applicable and is disregarded if `--mode events` is used. To disable the history file feature, use `--no-history-file`. Range: 10000 to 60000 Default: 15000 (15 seconds).
-
----
-**--ignore-dot**
-
-Ignore dotfiles in the path (`WATCHER_IGNORE_DOT=1`). Negate with `--no-ignore-dot`.
-Default: true
-
----
-**--ignore-glob [glob...]**
-
-File or directory glob(s) to ignore. Can be invoked multiple times. (`WATCHER_IGNORE_GLOBS=<csv>`)
-
----
-**--log-color**
-
-Colorize the console log output. Might confound downstream piped processes.
-Default: false
-
----
-**--log-file *path***
-
-Path to the log file which will be created if needed (`WATCHER_LOG_FILE`). Disable file logging with `--no-log-file`.
-Default: false
-
----
-**--log-file-level *level***
-
-Log level for the log file (`WATCHER_LOG_FILE_LEVEL`). One of:
-- "error"
-- "warn"
-- "info"
-- "http"
-- "verbose"
-- "debug"
-- "silly"
-
-Default: "verbose"
-
----
-**--log-level *level***
-
-Log level for the console (`WATCHER_LOG_LEVEL`). One of:
-- "error"
-- "warn"
-- "info"
-- "http"
-- "verbose"
-- "debug"
-- "silly"
-
-Default: "info"
-
----
-**--mode *mode***
-
-Strategy for detecting files to be processed. (`WATCHER_MODE`). One of:
-- "scan"
-- "events"
-
-Default: "events"
-
----
-**--no-add-existing**
-
-Ignore existing files in the watched path (`WATCHER_ADD_EXISTING=0`).
-
----
-**--no-create-objects**
-
-Do not create Assets or STIG Assignments (`WATCHER_CREATE_OBJECTS=0`).
-
----
-**--no-event-polling**
-
-Don't use polling with `--mode events`, reduces CPU usage (`WATCHER_EVENT_POLLING=0`).
-
----
-**--no-history-file**
-
-When using `--mode scan`, this option disables the creation and use of the scan history file. Without this option, a history file tracks the files scanned previously.
-
----
-**--no-ignore-dot**
-
-Do not ignore dotfiles in the path (`WATCHER_IGNORE_DOT=0`).
-
----
-**--no-log-file**
-
-Disable logging to a logfile.
-
----
-**--no-strict-revision-check**
-
-For CKL, allow checklist of uninstalled STIG revision (`WATCHER_STRICT_REVISION_CHECK=0`). This is the default behavior.
-
----
-**--one-shot**
-
-Process existing files in the path and exit. Sets `--add-existing`.
-Default: false
-
----
-**-p, --path *path***
-
-Base path to watch (`WATCHER_PATH`).
-Default: "."
-
----
-**--prompt**
-
-Prompt for missing client secret or private key passphrase.
-Default: false
-
----
-**--response-timeout**
-
-Specify the timeout duration in milliseconds for an API response to begin. If a response takes longer than this time, an error will be thrown (`WATCHER_RESPONSE_TIMEOUT`).
-**Note**: Watcher has the default behavior of attempting an API request up to 4 times.
-Range: 5000 to 60000 Default: 20000ms
-
-
----
-**-s, --silent**
-
-Disable logging to the console.
-Default: false
-
----
-**--scan-interval *ms***
-
-If `--mode scan`, the interval between scans. Ignored if `--mode events` (`WATCHER_SCAN_INTERVAL`).
-Range: 60000 to 86400000 Default: 300000
-
----
-**--scope-prefix *string***
-
-String used as a prefix for default stig-manager scopes (except `openid`) when authenticating to the OIDC Provider (`WATCHER_SCOPE_PREFIX`).
-Default: ' '
-
----
-**--stability-threshold *ms***
-
-If `--mode events`, milliseconds to wait for file size to stabilize. May be helpful when watching network shares. (`WATCHER_STABILITY_THRESHOLD`). Igonred with `--mode scan`
-Range: 0 to 10000 Default: 0
-
----
-**--strict-revision-check**
-
-For CKL, ignore checklist of uninstalled STIG revision (`WATCHER_STRICT_REVISION_CHECK=1`). Negate with `--no-strict-revision-check`.
-Default: false
-
----
-**--version**
-
-Print the current version and exit.
+# Method 3: .env file
+echo "WATCHER_API_BASE=https://stigman/api" >> .env
+stigman-watcher
+```
+
+## 🔴 Required Options
+
+These options MUST be configured for Watcher to function:
+
+| Option | CLI Flag | Environment Variable | Description |
+|--------|----------|---------------------|-------------|
+| **API URL** | `--api <url>` | `WATCHER_API_BASE` | Base URL of STIG Manager API (e.g., `https://stigman/api`) |
+| **Authority URL** | `--authority <url>` | `WATCHER_AUTHORITY` | OIDC provider URL ( Likely the same as `STIGMAN_CLIENT_OIDC_PROVIDER` specified for STIG Manager, e.g., `https://keycloak/auth/realms/stigman`) |
+| **Client ID** | `--client-id <string>` | `WATCHER_CLIENT_ID` | OIDC client identifier |
+| **Collection ID** | `-c, --collection-id <id>` | `WATCHER_COLLECTION` | Target Collection ID  |
+| **Path** | `-p, --path <path>` | `WATCHER_PATH` | Directory to monitor (default: current directory) |
+
+
+### Authentication (client secret or client key):
+| Option | CLI Flag | Environment Variable | Description |
+|--------|----------|----------------------|-------------|
+| **Client Secret** | `--prompt` or N/A | `WATCHER_CLIENT_SECRET` | Client secret for authentication. `WATCHER_CLIENT_SECRET` must be set or `--prompt` used. |
+| **Client Key** | `--client-key <path>` | `WATCHER_CLIENT_KEY` | Path to PEM private key for JWT auth |
+| **Key Passphrase** | `--prompt` or N/A | `WATCHER_CLIENT_KEY_PASSPHRASE` | Private key passphrase if key is encrypted. If key is encrypted, `WATCHER_CLIENT_KEY_PASSPHRASE` must be set or `--prompt` used. |
+| **Extra Scopes** | `--extra-scopes <scopes>` | `WATCHER_EXTRA_SCOPES` | Space separated OAuth2 scopes to request in addition to the default scopes. Will not be automatically prefixed with WATCHER_SCOPE_PREFIX value. |
+| **Scope Prefix** | `--scope-prefix <string>` | `WATCHER_SCOPE_PREFIX` | String used as a prefix for stig-manager scopes when authenticating to the OIDC Provider |
+
+## 📁 File Detection Options
+
+Control how Watcher discovers and processes files:
+
+| Option | CLI Flag | Environment Variable | Default | Description |
+|--------|----------|---------------------|---------|-------------|
+| **Mode** | `--mode <mode>` | `WATCHER_MODE` | `events` | Detection strategy: `scan` or `events` [[Choosing Modes|Modes]] |
+| **Add Existing** | `--add-existing` | `WATCHER_ADD_EXISTING` | `false` | Process existing files (events mode) |
+| **One Shot** | `--one-shot` | N/A | `false` | Process once and exit |
+
+### Scan Mode Specific:
+| Option | CLI Flag | Environment Variable | Default | Description |
+|--------|----------|---------------------|---------|-------------|
+| **Scan Interval** | `--scan-interval <ms>` | `WATCHER_SCAN_INTERVAL` | `300000` | Time between scans (60000-86400000ms) |
+| **History File** | `--history-file <path>` | `WATCHER_HISTORY_FILE` | `false` | Track processed files |
+| **History Write Interval** | `--history-write-interval <ms>` | `WATCHER_HISTORY_WRITE_INTERVAL` | `15000` | History sync frequency (10000-60000ms) |
+
+### Events Mode Specific:
+| Option | CLI Flag | Environment Variable | Default | Description |
+|--------|----------|---------------------|---------|-------------|
+| **Event Polling** | `--event-polling` | `WATCHER_EVENT_POLLING` | `true` | Use polling (required for network shares) |
+| **Stability Threshold** | `--stability-threshold <ms>` | `WATCHER_STABILITY_THRESHOLD` | `0` | Wait for file size stability (0-10000ms) |
+
+## 🚀 Processing Options
+
+Control how files are processed and posted:
+
+| Option | CLI Flag | Environment Variable | Default | Description |
+|--------|----------|---------------------|---------|-------------|
+| **Create Objects** | `--create-objects` | `WATCHER_CREATE_OBJECTS` | `true` | Auto-create Assets/STIG Assignments |
+| **Cargo Size** | `--cargo-size <number>` | `WATCHER_CARGO_SIZE` | `25` | Maximum queue size that triggers processing (1-100) |
+| **Cargo Delay** | `--cargo-delay <ms>` | `WATCHER_CARGO_DELAY` | `2000` | Milliseconds to delay processing the queue (2000-30000ms) |
+| **Response Timeout** | `--response-timeout <ms>` | `WATCHER_RESPONSE_TIMEOUT` | `20000` | API timeout (5000-60000ms) |
+| **Strict Revision Check** | `--strict-revision-check` | `WATCHER_STRICT_REVISION_CHECK` | `false` | Require exact STIG revision match |
+
+## 📝 Logging Options
+
+Configure logging output and verbosity:
+
+| Option | CLI Flag | Environment Variable | Default | Description |
+|--------|----------|---------------------|---------|-------------|
+| **Log Level** | `--log-level <level>` | `WATCHER_LOG_LEVEL` | `info` | Console log level¹ |
+| **Log File** | `--log-file <path>` | `WATCHER_LOG_FILE` | `false` | Log file path |
+| **Log File Level** | `--log-file-level <level>` | `WATCHER_LOG_FILE_LEVEL` | `verbose` | File log level¹ |
+| **Log Color** | `--log-color` | N/A | `false` | Colorize console output |
+| **Silent** | `-s, --silent` | N/A | `false` | Disable console output |
+| **Debug** | `-d, --debug` | N/A | `false` | Shortcut for debug logging |
+
+¹ **Log Levels:** `error`, `warn`, `info`, `http`, `verbose`, `debug`, `silly`
+
+## 🔧 Additional Options
+
+Additional configuration for specific scenarios:
+
+| Option | CLI Flag | Environment Variable | Default | Description |
+|--------|----------|---------------------|---------|-------------|
+| **Ignore Dot** | `--ignore-dot` | `WATCHER_IGNORE_DOT` | `true` | Ignore dotfiles |
+| **Ignore Glob** | `--ignore-glob <patterns>` | `WATCHER_IGNORE_GLOBS` | N/A | Glob patterns to ignore |
+| **Prompt** | `--prompt` | N/A | `false` | Interactive credential prompt |
+
+## 📋 Common Configuration Examples
+
+### Minimal Configuration (.env file)
+```bash
+# Required settings only
+WATCHER_CLIENT_ID=my-watcher
+WATCHER_CLIENT_SECRET=secret123
+WATCHER_COLLECTION=1
+WATCHER_API_BASE=https://stigman/api
+WATCHER_AUTHORITY=https://keycloak/auth/realms/stigman
+```
+
+### Production Scanner (.env file)
+```bash
+# Complete production configuration
+WATCHER_MODE=scan
+WATCHER_SCAN_INTERVAL=600000
+WATCHER_CLIENT_ID=prod-scanner
+WATCHER_CLIENT_SECRET=${SECRET_FROM_VAULT}
+WATCHER_COLLECTION=1
+WATCHER_API_BASE=https://stigman.agency.mil/api
+WATCHER_AUTHORITY=https://sso.agency.mil/auth/realms/stigman
+WATCHER_PATH=/mnt/scan-results
+WATCHER_HISTORY_FILE=/var/lib/watcher/history.txt
+WATCHER_LOG_FILE=/var/log/watcher/stigman.log
+WATCHER_LOG_FILE_LEVEL=info
+WATCHER_CREATE_OBJECTS=1
+WATCHER_CARGO_SIZE=50
+WATCHER_CARGO_DELAY=10000
+WATCHER_IGNORE_GLOBS=**/archive/**,**/temp/**
+```
+
+### Development/Testing
+```bash
+# Quick testing configuration
+stigman-watcher \
+  --mode events \
+  --client-id test-watcher \
+  --collection-id 99 \
+  --path ./test-results \
+  --api http://localhost:54000/api \
+  --authority http://localhost:8080/auth/realms/stigman \
+  --one-shot \
+  --debug \
+  --prompt
+```
+
+### CI/CD Pipeline
+```bash
+# Pipeline integration
+WATCHER_MODE=events
+WATCHER_ADD_EXISTING=0
+WATCHER_CLIENT_ID=ci-watcher
+WATCHER_CLIENT_KEY=/secrets/private.key
+WATCHER_COLLECTION=5
+WATCHER_API_BASE=https://stigman-dev/api
+WATCHER_AUTHORITY=https://keycloak-dev/auth/realms/stigman
+WATCHER_PATH=/pipeline/security-scans
+WATCHER_CREATE_OBJECTS=1
+WATCHER_CARGO_DELAY=2000
+WATCHER_LOG_LEVEL=debug
+```
+
+### Network Share Monitoring
+```bash
+# Optimized for network shares
+WATCHER_MODE=scan  # More reliable for network
+WATCHER_SCAN_INTERVAL=900000  # 15 minutes
+WATCHER_PATH=//fileserver/compliance
+WATCHER_HISTORY_FILE=./network-history.txt
+WATCHER_EVENT_POLLING=1  # If using events mode
+WATCHER_STABILITY_THRESHOLD=5000  # Wait for writes
+WATCHER_RESPONSE_TIMEOUT=30000  # Longer timeout
+```
+
+## 🎯 Configuration Best Practices
+
+### Security
+- Store secrets in environment variables or secure vaults, not in command-line
+- Use `--prompt` for interactive password entry when testing
+- Protect `.env` files with proper permissions (`chmod 600`)
+- Use JWT authentication for production deployments
+
+### Performance
+- **High Volume:** Increase `WATCHER_CARGO_SIZE` and `WATCHER_CARGO_DELAY`
+- **Low Latency:** Decrease `WATCHER_SCAN_INTERVAL` or use events mode
+- **Network Shares:** Always use `WATCHER_EVENT_POLLING=1` with events mode
+- **Large Trees:** Use scan mode with appropriate interval
+
+### Reliability
+- Always use `WATCHER_HISTORY_FILE` with scan mode
+- Set `WATCHER_STABILITY_THRESHOLD` for network shares
+- Enable `WATCHER_LOG_FILE` for troubleshooting
+- Use `WATCHER_RESPONSE_TIMEOUT` appropriate for your network
+
+## 📚 See Also
+
+- [[Quick Start|Quick-Start]] - Get started quickly
+- [[Choosing Modes|Modes]] - Decide between scan and events
+- [[Examples|Examples]] - Real-world configurations
+- [[Troubleshooting|Troubleshooting]] - Common issues and solutions

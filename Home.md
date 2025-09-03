@@ -67,12 +67,6 @@ $ node index.js [options]
 [[OPTIONS|Options]]  can be set from the command line, from environment variables prefixed by `WATCHER_`, or from the contents of an `.env` file in the same directory as Watcher.
 The `--mode` option configures the strategy used by STIG Manager Watcher to discover files. See [[MODES|Modes]] for a discussion of the supported modes.
 
-### Required Options
-- `--api` - STIG Manager API URL
-- `--authority` - OIDC provider URL  
-- `--client-id` - OIDC client identifier
-- `--collection-id` - Target Collection ID
-
 ### Key Configuration Options
 STIGMan Watcher has many configuration options, but most deployments will find it useful to specify at least the following:
 - `--api` - The location of the STIGManager API that Watcher will post results to.
