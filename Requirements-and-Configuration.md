@@ -1,75 +1,106 @@
-STIGMan Watcher requires these components and configurations to function most effectively:
-## A Directory to "Watch"
-- STIGMan Watcher is designed to monitor a directory containing .ckl or XCCDF STIG Evaluation files. This folder can be a local directory or on a file share, but ensure it will have consistent access to it, and that you only populate it with results that you want imported!
+# Requirements and Configuration
 
-## STIG Manager API
-- STIGMan Watcher requires an instance of the STIG Manager API to import the result files it detects.
-- The STIGMan Watcher Client must be registered as a User in that STIGMan instance with the proper Collection Grants. 
-- You must specify the Collection ID that Watcher will post to. You can find the Collection Id in the individual "Manage Collection" Workspaces, or the "Collections" Workspace accessible from the Application Management Navigation Tree Menu.
+## System Requirements
 
-[[/images/collection-manage-id.png|Manage Collection - ID]]
-[[/images/app-manager-collections-id.png|The STIGMan Watcher User (Client ID) as it appears in the STIGMAN Reference UI]]
+- Node.js 20+ and npm (if running from source or npm package)
+- STIG Manager API instance
+- OIDC Provider (e.g., Keycloak) with Client Credentials flow support
+- Directory with read access containing CKL/XCCDF files
 
-- The Collection *should* have your desired Import Settings configured. If not configured, Watcher will use the defaults discussed in the [STIG Manager Documentation.](https://stig-manager.readthedocs.io/en/latest/user-guide/user-guide.html#collection-settings-tab) 
+For HTTPS behind a proxy, set the Node.js environment variable `NODE_EXTRA_CA_CERTS` to your CA certificate path.
+
+## STIG Manager Configuration
+
+### Finding Your Collection ID
+
+When configuring Watcher, you must specify the Collection ID that Watcher will post to. The Collection ID can be found in:
+- The Manage Collection workspace
+- The Collections list in Application Management
+
+[[/images/collection-manage-id.png|Collection ID in Manage Collection]]
+[[/images/app-manager-collections-id.png|Collection ID in Collections List]]
+
+- Watcher will import Reviews in accordance with the Collections Import Settings.  These settings are discussed in the [STIG Manager Documentation.](https://stig-manager.readthedocs.io/en/latest/user-guide/user-guide.html#collection-settings-tab) 
 
 > **_NOTE:_** An instance of STIGMan Watcher is configured to import into to ONE Collection. If you are managing more than one Collection in STIGMan, it is likely you will need at least one instance of STIGMan Watcher for each Collection. 
->- While a given instance of STIGMan Watcher only writes to one Collection, they can share the same User in the STIGMan API. The Client ID used for Watcher and configured in Keycloak will be displayed as the "User" in the STIGMan Reference UI. Each Collection must be configured with a Grant of Manage or above for the Watcher User. 
+>- While a given instance of STIGMan Watcher only writes to one Collection, they can share the same User in the STIGMan API. The Client ID used for Watcher and configured in the Authentication Provider will be displayed as the "User" in the STIGMan Reference UI. Each Collection must be configured with a Grant of Manage or above for the Watcher User. 
 
-**In the example below, the Client ID "stigman-watcher-test" has Manage access to the "Collection X" and "Collection Y" collections:**
+### User Grants
 
-[[/images/stigman-watcher-user.png|The STIGMan Watcher User (Client ID) as it appears in the STIGMAN Reference UI]]
+The Watcher client must have a "Manage" or "Owner" grant for the target Collection. This can be configured:
 
-> **_NOTE:_**  You can pre-register the Watcher User Profile in the API before you set up Watcher, or let Watcher connect first, which will create a User Profile with no Grants. Once the User Profile has been established in the STIGMan API, Application Managers or individual Collection Owners can grant the Watcher User access to their Collections, so that it can import results. 
+1. **Pre-create the user:** Create a user in STIG Manager with the same name as your OIDC client ID, then assign Collection grants
+2. **Auto-create on first connection:** Let Watcher connect, which creates the user, then assign grants
 
-## Keycloak
-- Keycloak 11+ configured to issue tokens for the STIG Manager API.
-- A Keycloak OpenID Connect client configured with a service account and appropriate scopes.
-- Required Scopes for full functionality: 
-  ```
-  roles
-  stig-manager:collection
-  stig-manager:stig:read
-  stig-manager:user:read
-  ```
-- There are multiple ways to configure an OIDC client to use a service account in Keycloak. Watcher supports:
+[[/images/stigman-watcher-user.png|Watcher User with Collection Grants]]
+
+
+
+## Configure Authentication
+Authentication is done via OAuth2 Client Credentials flow using a service acccount. This will vary based on your OIDC provider. Watcher supports:
   - Signed JWT Authentication (Recommended)
   - Client ID and Secret Authentication 
 
 
+### OIDC Configuration Example (Keycloak)
+
+#### Create an OIDC Client
+
+1. Create a new client in your realm
+2. Set **Client Protocol** to `openid-connect`
+3. Enable **Service Accounts**
+4. Set **Access Type** to `Confidential`
+
+#### Option 1: Signed JWT
+- In Credentials tab, select "Signed JWT"
+- Upload or generate keys (see JWT Setup section below)
+- Use with `WATCHER_CLIENT_KEY` pointing to private key file
+
 [For help configuring Keycloak to use Signed JWTs, please see this popular video on YouTube.](https://youtu.be/blv_nuONnTw)
 
-# Signed JWT Authentication Setup Guide
 
-This guide covers the necessary steps to set up with RSA encryption.
+#### Option 2: Client Secret
+- In Credentials tab, copy the generated secret
+- Use with `WATCHER_CLIENT_SECRET` environment variable
 
-## Generating Keys and Certificates
+### Required Scopes
 
-### 1. Generate a Private Key
+Add these scopes to the client:
+```
+roles
+stig-manager:collection
+stig-manager:stig:read
+stig-manager:user:read
+```
+
+## JWT Setup (Optional)
+
+For JWT authentication instead of client secrets:
+
+### Generate Keys
+```bash
+# Generate private key
 openssl genpkey -algorithm RSA -out private_key.pem -pkeyopt rsa_keygen_bits:2048
 
-### 2. Generate Public Key
+# Generate public key
 openssl rsa -pubout -in private_key.pem -out public_key.pem
 
-### 3. Create a certificate
+# Create certificate
 openssl req -new -x509 -key private_key.pem -out cert.pem -days 365
 
-### 4. Create pkcs12 archive
+# Create PKCS12 for Keycloak import
 openssl pkcs12 -export -out keystore.p12 -inkey private_key.pem -in cert.pem -name mykey
+```
 
-### 5. Create a new client (keycloak).
- - Enter your relm
- - Go to Clients -> Create client
- - Create a client ID, turn on Client authentication and enable Service accounts roles authentication flow.
+### Import to Keycloak
+1. Go to Client → Keys → Import
+2. Select PKCS12 format
+3. Upload keystore.p12
+4. Enter password used during creation
 
-### 6. Set credential type to rs256 signed JWT (keycloak). 
- - Go to 'Client Scopes' and set desired scopes.
- - Go to 'Credentials' and selected Signed Jwt with RS256.
-
-### 7. Import keys (keycloak).
-
- - Go to Client -> Keys -> Import.
- - Archive Format: PKCS#12
- - Key Alias: mykey
- - Store Password: <password>
- - Import File: keystore.p12
-
+### Configure Watcher
+```bash
+WATCHER_CLIENT_KEY=/path/to/private_key.pem
+# If key is encrypted:
+WATCHER_CLIENT_KEY_PASSPHRASE=your-passphrase
+```
