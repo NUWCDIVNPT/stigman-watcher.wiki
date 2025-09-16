@@ -96,8 +96,7 @@ For periodic imports, use the `--one-shot` option with a scheduler like cron (Li
 ## Example
 ```
 $ stigman-watcher \
-  --mode events
-  --client-id stigman-watcher \
+  --mode scan
   --client-id stigman-watcher \
   --collection-id 1 \
   --path /my/path/to/results \
