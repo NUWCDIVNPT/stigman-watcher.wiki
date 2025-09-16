@@ -5,9 +5,9 @@
 
 <a href="https://www.npmjs.com/package/@nuwcdivnpt/stigman-watcher"><img src="https://img.shields.io/npm/v/@nuwcdivnpt/stigman-watcher"></a>
 
-A [STIG Manager](https://github.com/nuwcdivnpt/stig-manager) command line client that watches a path for test result files formatted as CKL/B or XCCDF and posts the results to a Collection.  If configured to do so, the Watcher creates new Assets as needed and updates STIG assignments. Reviews from the result files are then posted to the corresponding Asset. 
+A [STIG Manager](https://github.com/nuwcdivnpt/stig-manager) command line client that watches a directory for test result files formatted as CKL/B or XCCDF and posts the results to a STIG Manager Collection.  If configured to do so, the Watcher creates new Assets as needed and updates STIG assignments. Reviews from the result files are then posted to the corresponding Asset. 
 
-STIGMan Watcher is suitable for use as a service or daemon, as a scheduled task, in automated testing pipelines, or from the command line. For service management, consider using [systemd](https://systemd.io/) on Linux/Unix systems or [PM2](https://www.npmjs.com/package/pm2) for Node.js process management.
+STIGMan Watcher is suitable for use as a service or daemon, as a scheduled task, in automated testing pipelines, or from the command line. For service management, consider using [systemd](https://systemd.io/) on Linux/Unix systems, a Windows service wrapper utility, or [PM2](https://www.npmjs.com/package/pm2) for Node.js process management.
 
 
 ## How It Works
@@ -21,17 +21,17 @@ STIGMan Watcher monitors one directory (and its subdirectories) and imports chec
 5. Processed files are tracked (in scan mode) to avoid re-importing results
 6. Watcher continues monitoring for new files or exits if run with `--one-shot`
 
-Watcher adapts to your STIG Manager Collection settings, respecting review requirements, import options, and validation rules. 
-
 STIGMan Watcher complies with the Import Options specified in the Collection. If Import Options are not specified, it will use the same default behaviors that the UI uses. For more information on this behavior, check the [STIG Manager Documentation.](https://stig-manager.readthedocs.io/en/latest/user-guide/user-guide.html#collection-settings-tab) 
 
 ## Requirements
 
 - Node.js 20+ (if running from source or via npm)
-
-- [STIG Manager API](https://github.com/nuwcdivnpt/stig-manager) with a Collection grant of "Manage" for the Watcher client Id (User)
+- [STIG Manager API](https://github.com/nuwcdivnpt/stig-manager) instance
+- STIGMan User profile with a "Manage" grant to the target Collections
+- The Collection ID that Watcher will post to (Found in STIG Manager UI)
 - An OIDC Provider (e.g., Keycloak) supporting Client Credentials flow which issues tokens scoped for the STIG Manager API.
-- Directory containing CKL or XCCDF files to import
+- Credentials for the OIDC Provider configured for the STIG Manager API (Client ID and either Client Secret or Client Certificate)
+- Directory containing CKL/B or XCCDF files to import
 
 If the API is behind a proxy with HTTPS, set [`NODE_EXTRA_CA_CERTS`](https://nodejs.org/api/cli.html#node_extra_ca_certsfile) to point to your CA certificates. Note this is a Node setting, not a Watcher configuration option, so it should be set before running Watcher.
 
@@ -87,7 +87,7 @@ $ node index.js [options]
 ```
 
 ### Run as Scheduled Task
-For periodic imports, use the `--one-shot` option with a scheduler like cron (Linux) or Task Scheduler (Windows). This makes Watcher process all current files and exit immediately. Configure your scheduler to run Watcher at your desired interval (e.g., every hour, daily). In scan mode with `--history-file`, Watcher will only process new files since the last run. See [[Modes|Modes]] for details on using scan mode or events mode in this way.
+For periodic imports, use the `--one-shot` option with a scheduler like cron (Linux) or Task Scheduler (Windows). This flag directs Watcher to process all current files and exit immediately. Configure your scheduler to run Watcher at your desired interval (e.g., every hour, daily). In scan mode with `--history-file`, Watcher will only process new files since the last run. See [[Modes|Modes]] for details on using scan mode or events mode in this way.
 
 **Important:** Always use `--one-shot` for scheduled tasks to ensure Watcher exits after processing.
 

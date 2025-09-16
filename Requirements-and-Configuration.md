@@ -2,12 +2,18 @@
 
 ## System Requirements
 
-- Node.js 20+ and npm (if running from source or npm package)
-- STIG Manager API instance
-- OIDC Provider (e.g., Keycloak) with Client Credentials flow support
-- Directory with read access containing CKL/XCCDF files
+- Node.js 20+ (if running from source or via npm)
+- [STIG Manager API](https://github.com/nuwcdivnpt/stig-manager) instance
+- STIGMan User profile with a "Manage" grant to the target Collections
+- The Collection ID that Watcher will post to (Found in STIG Manager UI)
+- An OIDC Provider (e.g., Keycloak) supporting Client Credentials flow which issues tokens scoped for the STIG Manager API.
+- Credentials for the OIDC Provider configured for the STIG Manager API (Client ID and either Client Secret or Client Certificate)
+- Directory containing CKL/B or XCCDF files to import
 
 For HTTPS behind a proxy, set the Node.js environment variable `NODE_EXTRA_CA_CERTS` to your CA certificate path.
+
+## A Directory to "Watch"
+STIGMan Watcher is designed to monitor a directory containing .ckl or XCCDF STIG Evaluation files. This folder can be a local directory or on a file share, but ensure it will have consistent access to it, and that you only populate it with results that you want imported! Check the [[Options|Options]] page for options to control how  folders are discovered, processed, or ignored.
 
 ## STIG Manager Configuration
 
@@ -42,40 +48,40 @@ Authentication is done via OAuth2 Client Credentials flow using a service acccou
   - Client ID and Secret Authentication 
 
 
-### OIDC Configuration Example (Keycloak)
+### OIDC Configuration Example
 
 #### Create an OIDC Client
+Note: The exact steps may vary based on your OIDC provider and version. Check your providers documentation for guidance on configuring clients, credentials, and service accounts.
 
-1. Create a new client in your realm
-2. Set **Client Protocol** to `openid-connect`
-3. Enable **Service Accounts**
-4. Set **Access Type** to `Confidential`
+1. Create a new client in your realm (Client Id should match `WATCHER_CLIENT_ID`)
+2. Turn on **Client Authentication** (ie. Set **Access Type** to `Confidential`)
+3. Enable **Service Accounts Roles** (ie. 'Client Credentials Grant')
 
 #### Option 1: Signed JWT
-- In Credentials tab, select "Signed JWT"
+- When setting Credentials, select "Signed JWT" (with RS256 signature)
 - Upload or generate keys (see JWT Setup section below)
-- Use with `WATCHER_CLIENT_KEY` pointing to private key file
+- Use with `WATCHER_CLIENT_KEY` pointing to private key file and `WATCHER_CLIENT_KEY_PASSPHRASE` if key is encrypted
 
 [For help configuring Keycloak to use Signed JWTs, please see this popular video on YouTube.](https://youtu.be/blv_nuONnTw)
 
-
 #### Option 2: Client Secret
-- In Credentials tab, copy the generated secret
-- Use with `WATCHER_CLIENT_SECRET` environment variable
+- When setting Credentials, select "Client Id and Secret" (or similar)
+- Copy the generated secret or set your own
+- Set `WATCHER_CLIENT_SECRET` environment variable to the secret value or use `--prompt` to enter at runtime
 
 ### Required Scopes
-
-Add these scopes to the client:
+The OIDC provider must issue tokens with scopes for the STIG Manager API. The required scopes for Watcher functions are:
 ```
-roles
 stig-manager:collection
 stig-manager:stig:read
 stig-manager:user:read
 ```
 
-## JWT Setup (Optional)
+# Signed JWT Authentication Setup Guide (Optional)
 
-For JWT authentication instead of client secrets:
+Note: Many OIDC providers will generate keying material for you. If your provider does this for you, make sure you save the private key and passphrase (if any) for use with Watcher.
+
+This section is only needed if you are manually creating your own keys for import into the OIDC Provider.
 
 ### Generate Keys
 ```bash
@@ -91,8 +97,8 @@ openssl req -new -x509 -key private_key.pem -out cert.pem -days 365
 # Create PKCS12 for Keycloak import
 openssl pkcs12 -export -out keystore.p12 -inkey private_key.pem -in cert.pem -name mykey
 ```
+### Import into OIDC Provider
 
-### Import to Keycloak
 1. Go to Client → Keys → Import
 2. Select PKCS12 format
 3. Upload keystore.p12
