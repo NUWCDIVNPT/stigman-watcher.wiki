@@ -53,7 +53,6 @@ Control how Watcher discovers and processes files:
 | Option | CLI Flag | Environment Variable | Default | Description |
 |--------|----------|---------------------|---------|-------------|
 | **Mode** | `--mode <mode>` | `WATCHER_MODE` | `events` | Detection strategy: `scan` or `events` [[Choosing Modes|Modes]] |
-| **Add Existing** | `--add-existing` | `WATCHER_ADD_EXISTING` | `false` | Process existing files (events mode) |
 | **One Shot** | `--one-shot` | N/A | `false` | Process watched directory once and exit |
 | **Ignore Dot** | `--ignore-dot` | `WATCHER_IGNORE_DOT` | `true` | Ignore dotfiles |
 | **Ignore Glob** | `--ignore-glob [<patterns>]` | `WATCHER_IGNORE_GLOBS` | N/A | Comma-separated patterns describing file or directory glob(s) to ignore. Can be invoked multiple times.
@@ -70,6 +69,8 @@ Control how Watcher discovers and processes files:
 |--------|----------|---------------------|---------|-------------|
 | **Event Polling** | `--event-polling` | `WATCHER_EVENT_POLLING` | `true` | Use polling (required for network shares) |
 | **Stability Threshold** | `--stability-threshold <ms>` | `WATCHER_STABILITY_THRESHOLD` | `0` | Wait for file size stability (0-10000ms) |
+| **Add Existing** | `--add-existing` | `WATCHER_ADD_EXISTING` | `false` | Process existing files (events mode) |
+
 
 ## 🚀 Processing Options
 
@@ -82,6 +83,8 @@ Control how files are processed and posted:
 | **Cargo Delay** | `--cargo-delay <ms>` | `WATCHER_CARGO_DELAY` | `2000` | Milliseconds to delay processing the queue (2000-30000ms) |
 | **Response Timeout** | `--response-timeout <ms>` | `WATCHER_RESPONSE_TIMEOUT` | `20000` | API timeout (5000-60000ms) **Note**: Watcher has the default behavior of attempting an API request up to 4 times.|
 | **Strict Revision Check** | `--strict-revision-check` | `WATCHER_STRICT_REVISION_CHECK` | `false` | Require exact STIG revision match |
+| **One Shot** | `--one-shot` | N/A | `false` | Process watched directory once and exit |
+
 
 ## 📝 Logging Options
 
