@@ -82,6 +82,8 @@ Control how files are processed and posted:
 | **Cargo Size** | `--cargo-size <number>` | `WATCHER_CARGO_SIZE` | `25` | Maximum queue size that triggers processing (1-100) |
 | **Cargo Delay** | `--cargo-delay <ms>` | `WATCHER_CARGO_DELAY` | `2000` | Milliseconds to delay processing the queue (2000-30000ms) |
 | **Response Timeout** | `--response-timeout <ms>` | `WATCHER_RESPONSE_TIMEOUT` | `20000` | API timeout (5000-60000ms) **Note**: Watcher has the default behavior of attempting an API request up to 4 times.|
+| **Retry Interval** | `--retry-interval <ms>` | `WATCHER_RETRY_INTERVAL` | `5000` | Interval in milliseconds between connectivity retry attempts when unable to reach Stig-Manager API or Authentication service. |
+| **Retry Count** | `--retry-count <number>` | `WATCHER_RETRY_COUNT` | `5` | Maximum number of connectivity retry attempts when unable to reach Stig-Manager API or Authentication service. Use 0 to retry forever. |
 | **Strict Revision Check** | `--strict-revision-check` | `WATCHER_STRICT_REVISION_CHECK` | `false` | Require exact STIG revision match |
 | **One Shot** | `--one-shot` | N/A | `false` | Process watched directory once and exit |
 
